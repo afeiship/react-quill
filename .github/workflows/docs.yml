@@ -1,9 +1,8 @@
 name: Deploy docs
 
 on:
-  # 私有仓库用 GitHub Pages 需要付费计划；确认可用后再打开 push 触发
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -21,9 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # pnpm 版本由 package.json 的 packageManager 决定（pnpm@10.22.0），
+      # 这里再传 version 会让 action 报 "Multiple versions of pnpm specified"
       - uses: pnpm/action-setup@v4
-        with:
-          version: 10
 
       - uses: actions/setup-node@v4
         with:
@@ -34,8 +33,8 @@ jobs:
 
       - run: pnpm doc:build
         env:
-          # 部署到项目页时改成 /<repo-name>/
-          DOC_BASE: /
+          # 部署到项目页 https://<user>.github.io/<repo>/ 时必须带仓库名前缀
+          DOC_BASE: /react-quill/
 
       - uses: actions/configure-pages@v5
 
