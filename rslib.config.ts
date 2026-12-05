@@ -24,12 +24,13 @@ export default defineConfig({
   banner: { js: BANNER, css: BANNER, dts: BANNER },
   output: {
     target: 'web',
-    // CSS 必须开压缩：copy 出来的 style.css 是文件级拷贝，只有进了压缩阶段才会被
-    // banner 接管、也才有产物层的 CSS 优化；JS 不压，保持可读便于排查
     minify: { js: false, css: true },
-    // 样式单独产出成 dist/style.css，不通过 JS side-effect import 注入；
-    // 使用方自己 `import '<pkg>/style.css'`
-    copy: [{ from: 'src/style.css', to: 'style.css' }],
+    // 注意：这里刻意不写 output.copy。
+    // bundle:false 下 rslib 会把 src/ 里的 CSS 收进构建图并产出 dist/style.css，
+    // 再叠一个 copy: [{ from: 'src/style.css', to: 'style.css' }] 就是两个写者对同一个
+    // 文件并发写，产物会被写成「原文 + 一段错位的重复片段」（1.0.6 的 style.css 就这么坏的，
+    // postcss 会直接报 Unknown word）。让 CSS 管线单独产出即可，文件级内容由 copy 提供的
+    // 字节级保真并不需要 —— 我们要的只是 dist/style.css 存在且合法。
   },
   plugins: [pluginReact()],
 });

@@ -40,6 +40,12 @@ export interface ReactQuillProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
    */
   placeholder?: string;
   /**
+   * 光标停在空位（`blank` 格式）末尾时，按 → 或 ↓ 自动解除该格式，
+   * 避免后续打字继续被吸进空位。空格不参与，否则 "look after" 这类词组答案会被拆开。
+   * @default true
+   */
+  autoReleaseBlank?: boolean;
+  /**
    * 编辑器下方的附加内容（如输出预览区）。
    */
   children?: ReactNode;
@@ -61,6 +67,7 @@ export const ReactQuill = ({
   toolbar,
   maxLength = DEFAULT_MAX_LENGTH,
   placeholder,
+  autoReleaseBlank = true,
   children,
   ...rest
 }: ReactQuillProps) => {
@@ -77,9 +84,10 @@ export const ReactQuill = ({
 
     let disposed = false;
     let instance: Quill | null = null;
+    let detachRelease: (() => void) | null = null;
 
     // Quill 触碰 document，只能在浏览器里异步加载；插件注册在加载链里完成
-    void loadQuill().then((QuillCtor) => {
+    void loadQuill().then(({ Quill: QuillCtor, plugins }) => {
       if (disposed) return;
 
       const quill = new QuillCtor(editorEl, {
@@ -92,6 +100,9 @@ export const ReactQuill = ({
       });
       instance = quill;
       quillRef.current = quill;
+
+      // 空位的格式有黏性：光标贴末尾时按 →/↓ 解除，避免后续文字被吸进空位
+      if (autoReleaseBlank) detachRelease = plugins.attachBlankFormatRelease(quill);
 
       // value 优先于 defaultValue 作为初始内容
       const initial = value !== undefined ? value : defaultValue;
@@ -108,6 +119,7 @@ export const ReactQuill = ({
 
     return () => {
       disposed = true;
+      detachRelease?.();
       instance?.off('text-change');
       quillRef.current = null;
     };

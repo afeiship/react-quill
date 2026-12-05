@@ -23,3 +23,5 @@ icons.blank =
   '<svg viewBox="0 0 18 18"><rect x="3" y="4" width="12" height="10" fill="none" class="ql-stroke" stroke-dasharray="2 2"/></svg>';
 
 Quill.register(BlankBlot);
+
+export { attachBlankFormatRelease } from './release';

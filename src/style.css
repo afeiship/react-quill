@@ -1,6 +1,6 @@
 /*!
  * Quill snow theme, inlined from quill@2.0.3 (dist/quill.snow.css).
- * style.css 是独立产物（rslib output.copy），@import 不会被解析，所以主题必须内联；
+ * style.css 由 rslib 的 CSS 管线产出（不要用 output.copy，会双写覆盖），@import 不会被解析，所以主题内联；
  * 升级 quill 时重新同步这一段即可，其余规则在文件末尾。
  */
 /*!

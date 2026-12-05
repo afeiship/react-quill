@@ -19,3 +19,6 @@ dist
 # claude
 .superpowers
 worktrees
+
+# docs build output
+doc_build

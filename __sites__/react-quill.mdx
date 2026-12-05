@@ -57,6 +57,26 @@ export default () => {
 };
 ```
 
+## 空位的格式黏性
+
+`blank` 是内联格式，光标停在空位末尾时继续打字，新文字会被吸进空位里。组件默认处理了这个坑：**光标正好贴在空位末尾时，按 `→` 或 `↓` 会释放 `blank` 格式**，流程就是「写答案 → 按 → → 继续写题干」。
+
+空格没有被绑定 —— 否则 `look after` 这类词组答案会被拆到空位外面。想自己接管时传 `autoReleaseBlank={false}`。
+
+```jsx preview
+import { ReactQuill } from '@jswork/react-quill';
+
+export default () => {
+  return (
+    <ReactQuill
+      defaultValue="<p>水的化学式是 <span data-tag='blank'>H2O</span>，常温下是液体。</p>"
+      toolbar={[['bold', 'blank', 'clean']]}
+      onChange={(html) => console.log(html)}
+    />
+  );
+};
+```
+
 ## 字数统计与上限
 
 工具栏右侧的计数器由 `maxLength` 控制，`0` 表示关闭。

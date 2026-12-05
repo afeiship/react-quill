@@ -36,6 +36,7 @@ function App() {
 - `value` / `defaultValue` 是 HTML，`onChange` 也吐 HTML（`&nbsp;` 已还原、颜色已归一成 hex）。
 - `toolbar` 透传 Quill 的 toolbar 配置，`blank` 是本包注册的自定义格式。
 - `maxLength` 控制工具栏字数统计，`0` 关闭。
+- `blank` 空位有格式黏性：光标贴在空位末尾时按 `→` / `↓` 会自动释放该格式（空格不绑定，避免拆开 `look after` 这类词组）。传 `autoReleaseBlank={false}` 可关掉。
 - `dist/style.css` 已内联 Quill snow 主题，组件 JS 不注入任何 CSS。
 
 ## 命令
