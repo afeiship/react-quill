@@ -1,6 +1,6 @@
 {
   "name": "@jswork/react-quill",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "type": "module",
   "description": "Quill 2 editor as a controlled React component with toolbar, counter and blank blot.",
   "homepage": "https://js.work",
