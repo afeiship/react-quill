@@ -1,23 +1,72 @@
 {
   "name": "@jswork/react-quill",
-  "version": "1.0.0",
-  "description": "React quill.",
-  "homepage": "https://js.work",
+  "version": "1.0.5",
   "type": "module",
-  "private": true,
-  "workspaces": [
-    "packages/*"
+  "description": "Quill 2 editor as a controlled React component with toolbar, counter and blank blot.",
+  "homepage": "https://js.work",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css",
+    "src/plugins/**/*"
   ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.22.0",
   "scripts": {
-    "dev": "pnpm --filter example dev",
-    "docs": "node scripts/markdown.js",
-    "test": "pnpm --filter @jswork/react-quill test",
-    "build": "pnpm run docs && pnpm --filter @jswork/react-quill build",
-    "release": "pnpm --filter @jswork/react-quill release"
+    "build": "rslib",
+    "dev": "rslib --watch",
+    "test": "rstest",
+    "test:watch": "rstest --watch",
+    "typecheck": "tsc --noEmit",
+    "doc": "rspress dev",
+    "doc:build": "rspress build && node scripts/stamp.mjs",
+    "doc:preview": "rspress preview",
+    "release": "release-it"
+  },
+  "peerDependencies": {
+    "classnames": "*",
+    "quill": "^2.0.3",
+    "react": ">=18.0.0",
+    "react-dom": ">=18.0.0"
   },
   "devDependencies": {
-    "@jswork/next": "^1.2.2",
-    "@jswork/next-replace-in-file": "^1.0.0",
-    "indent-string": "^5.0.0"
+    "@jswork/build-stamp": "^1.0.1",
+    "@jswork/react-pwa-promotion": "^1.1.1",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@rslib/core": "^1.1.1",
+    "@rspress/core": "^2.1.6",
+    "@rspress/plugin-api-docgen": "^2.1.6",
+    "@rspress/plugin-preview": "^2.1.6",
+    "@rstest/adapter-rslib": "^0.12.6",
+    "@rstest/core": "^0.12.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "classnames": "^2.5.1",
+    "happy-dom": "^20.14.6",
+    "quill": "^2.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3"
   }
 }

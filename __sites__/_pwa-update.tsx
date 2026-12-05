@@ -1,0 +1,35 @@
+import PwaUpdatePrompt from '@jswork/react-pwa-promotion/native';
+import '@jswork/react-pwa-promotion/style.css';
+
+// 构建期由 rspress.config.ts 的 source.define 注入，值是 Rspress 的 base
+// （本地 `/`，GitHub Pages 项目页是 `/<repo>/`）
+declare const __DOC_BASE__: string;
+
+const BASE = typeof __DOC_BASE__ === 'string' ? __DOC_BASE__ : '/';
+const POLL_INTERVAL = 30 * 60 * 1000;
+
+/**
+ * 常驻组件（Rspress globalUIComponents）：注册 Service Worker + 新版本提示，
+ * 全部交给 @jswork/react-pwa-promotion/native（1.1.x 起）。
+ *
+ * /native 自己负责：
+ * - register(`${BASE}sw.js`, { scope: BASE })
+ * - 挂载即检查已停在 waiting 的版本，之后按 pollInterval 轮询 + 切回可见立即检查
+ * - 点按钮 → SKIP_WAITING → controllerchange → 刷新
+ *
+ * SW 里不要调 skipWaiting()，接管时机交给用户点按钮。
+ * 开发态不注册，避免残留 worker 干扰热更新。
+ */
+export default function PwaUpdate() {
+  if (import.meta.env.DEV) return null;
+
+  return (
+    <PwaUpdatePrompt
+      swUrl={`${BASE}sw.js`}
+      scope={BASE}
+      pollInterval={POLL_INTERVAL}
+      theme="weiyun"
+      position="bottom-right"
+    />
+  );
+}

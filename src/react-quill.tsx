@@ -1,0 +1,141 @@
+import cx from 'classnames';
+import type Quill from 'quill';
+import type { ToolbarConfig } from 'quill/modules/toolbar.js';
+import { useEffect, useRef } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
+import { DEFAULT_MAX_LENGTH } from './constants';
+import { loadQuill } from './loader';
+import { toHexColor } from './utils';
+
+export interface ReactQuillProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  /**
+   * 初始 HTML 内容，只在挂载时应用一次。
+   */
+  defaultValue?: string;
+  /**
+   * 受控 HTML 内容。与编辑器当前内容不一致时替换编辑器内容。
+   */
+  value?: string;
+  /**
+   * 编辑内容变化时回调，参数为语义化 HTML（空格已还原、颜色为 hex）。
+   */
+  onChange?: (html: string) => void;
+  /**
+   * 追加到根节点的 className。
+   * @default ''
+   */
+  className?: string;
+  /**
+   * 传给 Quill toolbar 模块的工具栏配置。
+   * @default [['bold', 'italic', 'underline', 'strike'], [{ color: [] }, { background: [] }], [{ align: [] }]]
+   */
+  toolbar?: ToolbarConfig;
+  /**
+   * 工具栏字数上限，`0` 表示关闭计数。
+   * @default 500
+   */
+  maxLength?: number;
+  /**
+   * 内容为空时的占位文案。
+   */
+  placeholder?: string;
+  /**
+   * 编辑器下方的附加内容（如输出预览区）。
+   */
+  children?: ReactNode;
+}
+
+const CLASS_NAME = 'react-quill';
+
+const TOOLBAR: ToolbarConfig = [
+  ['bold', 'italic', 'underline', 'strike'],
+  [{ color: [] }, { background: [] }],
+  [{ align: [] }],
+];
+
+export const ReactQuill = ({
+  defaultValue,
+  value,
+  onChange,
+  className,
+  toolbar,
+  maxLength = DEFAULT_MAX_LENGTH,
+  placeholder,
+  children,
+  ...rest
+}: ReactQuillProps) => {
+  const editorRef = useRef<HTMLDivElement>(null);
+  const quillRef = useRef<Quill | null>(null);
+  const lastHtmlRef = useRef('');
+  const mountedRef = useRef(false);
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
+  useEffect(() => {
+    const editorEl = editorRef.current;
+    if (!editorEl) return;
+
+    let disposed = false;
+    let instance: Quill | null = null;
+
+    // Quill 触碰 document，只能在浏览器里异步加载；插件注册在加载链里完成
+    void loadQuill().then((QuillCtor) => {
+      if (disposed) return;
+
+      const quill = new QuillCtor(editorEl, {
+        theme: 'snow',
+        placeholder,
+        modules: {
+          toolbar: toolbar ?? TOOLBAR,
+          counter: maxLength > 0 ? { maxLength } : false,
+        },
+      });
+      instance = quill;
+      quillRef.current = quill;
+
+      // value 优先于 defaultValue 作为初始内容
+      const initial = value !== undefined ? value : defaultValue;
+      if (initial) quill.clipboard.dangerouslyPasteHTML(initial);
+
+      quill.on('text-change', () => {
+        // contenteditable 里 Quill 用 &nbsp; 保护空格，对外还原成普通空格
+        const html = toHexColor(quill.getSemanticHTML().replace(/&nbsp;/g, ' '));
+        // 记住最后一次吐出的 html，回填同名 value 时跳过，避免打断输入
+        lastHtmlRef.current = html;
+        onChangeRef.current?.(html);
+      });
+    });
+
+    return () => {
+      disposed = true;
+      instance?.off('text-change');
+      quillRef.current = null;
+    };
+    // 初始内容只在挂载时应用一次，后续更新走 value 同步 effect
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 外部 value 变化时同步进编辑器；首帧跳过（挂载时已应用）
+  useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return;
+    }
+    if (value === undefined || value === lastHtmlRef.current) return;
+    quillRef.current?.clipboard.dangerouslyPasteHTML(value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+
+  return (
+    <div {...rest} data-component={CLASS_NAME} className={cx(CLASS_NAME, className)}>
+      <div ref={editorRef} />
+      {children}
+    </div>
+  );
+};
+
+// 构建期由 rslib 的 source.define 注入；用 typeof 守护，单测里未注入也不会抛错
+const VERSION = typeof __VERSION__ === 'string' ? __VERSION__ : undefined;
+
+ReactQuill.displayName = CLASS_NAME;
+(ReactQuill as { version?: string }).version = VERSION;

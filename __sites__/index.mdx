@@ -1,0 +1,53 @@
+---
+overview: true
+title: 介绍
+---
+
+# react-quill
+
+把 Quill 2 编辑器封装成一个受控 React 组件：`value` / `onChange` 双向同步，工具栏可配置，自带字数统计与 `blank` 内联格式。
+
+```bash
+pnpm add @jswork/react-quill quill classnames
+```
+
+```tsx
+import { ReactQuill } from '@jswork/react-quill';
+import '@jswork/react-quill/style.css';
+
+<ReactQuill defaultValue="<p>Hello</p>" onChange={(html) => console.log(html)} />;
+```
+
+## 这个库做了什么
+
+- **HTML 进出**：入参 `value` / `defaultValue` 是 HTML，出参 `onChange` 也吐 HTML；空格从 `&nbsp;` 还原，颜色从 `rgb()` 归一成 hex。
+- **受控不打架**：外部传入与内部吐出的 HTML 相同时跳过回填，不会在输入过程中重置光标。
+- **插件**：`counter`（工具栏字数统计，`maxLength` 控制）与 `blank`（`<span data-tag="blank">` 高亮）随包注册，`toolbar` 里直接写 `blank` 即可用。
+- **样式独立产物**：`dist/style.css` 内含 Quill snow 主题 + 本组件样式，组件 JS 不注入任何 CSS。
+
+## 命令
+
+```bash
+pnpm dev        # 监听 src 变更，产出 dist
+pnpm build      # 构建库（ESM + d.ts + style.css）
+pnpm test       # rstest + Testing Library
+pnpm typecheck  # tsc --noEmit
+pnpm doc        # 起文档站，改组件即时热更新
+pnpm doc:build  # 构建静态文档站到 doc_build/
+```
+
+## 目录
+
+```text
+├── src/
+│   ├── react-quill.tsx     组件本体 + props 定义
+│   ├── plugins/            counter / blank-blot
+│   ├── style.css           Quill 主题 + 组件样式（独立产物）
+│   └── index.tsx           对外出口
+├── __sites__/              Rspress 文档站
+├── __tests__/              rstest 用例
+├── rslib.config.ts         库构建配置
+└── rspress.config.ts       文档站配置
+```
+
+`docs/` 只放 AI 协作产出的 markdown，不参与构建。
