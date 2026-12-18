@@ -14,8 +14,8 @@ export const DEFAULT_TOOLBAR_LABELS: Record<string, string> = {
   font: '字体',
   size: '字号',
   list: '列表',
-  ordered: '有序',
-  bullet: '无序',
+  'list:ordered': '有序',
+  'list:bullet': '无序',
   blockquote: '引用',
   'code-block': '代码',
   code: '代码',
@@ -23,7 +23,7 @@ export const DEFAULT_TOOLBAR_LABELS: Record<string, string> = {
   image: '图片',
   video: '视频',
   clean: '清除',
-  blank: '空位',
+  blank: '插空',
   indent: '缩进',
   direction: '方向',
 };
@@ -103,11 +103,16 @@ export const formatToolbarLabels = ({
     const format = getFormatName(control);
     if (!format) return;
 
+    // list 按钮靠 value 区分有序 / 无序：优先用 `format:value` 键，回退到 format 键
+    const value = control.getAttribute('value');
+    const labelKeys = value ? [`${format}:${value}`, format] : [format];
+
     // 自带文字的 picker 默认跳过；调用方显式写进映射时按显式映射处理
-    const explicit = typeof config === 'object' && config[format] !== undefined;
+    const explicit =
+      typeof config === 'object' && labelKeys.some((key) => config[key] !== undefined);
     if (SELF_LABELED_PICKERS.has(format) && !explicit) return;
 
-    const text = labels[format];
+    const text = labelKeys.map((key) => labels[key]).find((candidate) => candidate);
     if (!text) return;
 
     // picker 的文字要进 .ql-picker-label，展开菜单才不受影响

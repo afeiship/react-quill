@@ -17,7 +17,16 @@ const colorLabel = (container: HTMLElement) =>
 
 describe('toolbar labels', () => {
   test('默认开启：按钮与 picker 挂文字标签、title 与 aria-label', async () => {
-    const { container } = await renderQuill(<ReactQuill />);
+    const { container } = await renderQuill(
+      <ReactQuill
+        toolbar={[
+          ['bold', 'italic', 'underline', 'strike'],
+          [{ color: [] }, { background: [] }],
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          ['align', 'clean', 'blank'],
+        ]}
+      />,
+    );
 
     const bold = boldButton(container);
     expect(bold.querySelector('.ql-label-text')).toHaveTextContent('粗体');
@@ -29,6 +38,14 @@ describe('toolbar labels', () => {
     expect(color.querySelector('.ql-label-text')).toHaveTextContent('字色');
     expect(color).toHaveAttribute('title', '字色');
     expect(color).toHaveAttribute('aria-label', '字色');
+
+    const ordered = container.querySelector('button.ql-list[value="ordered"]');
+    const bullet = container.querySelector('button.ql-list[value="bullet"]');
+    expect(ordered?.querySelector('.ql-label-text')).toHaveTextContent('有序');
+    expect(bullet?.querySelector('.ql-label-text')).toHaveTextContent('无序');
+
+    const blank = container.querySelector('button.ql-blank');
+    expect(blank?.querySelector('.ql-label-text')).toHaveTextContent('插空');
   });
 
   test('对象映射与内置表合并，只覆盖列出的格式', async () => {
