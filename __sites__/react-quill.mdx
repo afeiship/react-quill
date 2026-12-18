@@ -57,6 +57,88 @@ export default () => {
 };
 ```
 
+## 标题层级
+
+`header` 用数组配置下拉里可选的层级，`false` 表示切回普通正文。这里开放 H1 / H2 / H3 三档。
+
+```jsx preview
+import { ReactQuill } from '@jswork/react-quill';
+
+export default () => {
+  return (
+    <ReactQuill
+      defaultValue="<h1>一级标题</h1><h2>二级标题</h2><p>正文段落，选中后可用工具栏切换层级。</p>"
+      toolbar={[[{ header: [1, 2, 3, false] }], ['bold', 'italic', 'underline'], ['clean']]}
+    />
+  );
+};
+```
+
+## 列表与引用
+
+`list`、`blockquote`、`code-block` 都是 Quill 内置格式，按数组写法放进 `toolbar` 即可。
+
+```jsx preview
+import { ReactQuill } from '@jswork/react-quill';
+
+export default () => {
+  return (
+    <ReactQuill
+      defaultValue="<p>清单：</p><ul><li>第一项</li><li>第二项</li></ul><blockquote>一段引用文字</blockquote>"
+      toolbar={[
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['blockquote', 'code-block'],
+        ['bold', 'italic'],
+        ['clean'],
+      ]}
+    />
+  );
+};
+```
+
+## 链接与图片
+
+点 `link` / `image` 按钮会弹出 Quill 的输入气泡，填好地址即可插入；选中文字再点 `link`，会把选中文字变成链接文字。
+
+```jsx preview
+import { ReactQuill } from '@jswork/react-quill';
+
+export default () => {
+  return (
+    <ReactQuill
+      defaultValue="<p>选中这段文字，再点工具栏的链接按钮试试。</p>"
+      toolbar={[['bold', 'italic'], ['link', 'image'], ['clean']]}
+    />
+  );
+};
+```
+
+## 一套完整工具栏
+
+把上面几类格式拼在一起。工具项的顺序即渲染顺序，`toolbar` 完全透传给 Quill，写法与 Quill 官方文档一致。
+
+```jsx preview
+import { ReactQuill } from '@jswork/react-quill';
+
+export default () => {
+  return (
+    <ReactQuill
+      defaultValue="<h2>完整工具栏</h2><p>试试加粗、列表、引用、改颜色，或插入链接。</p>"
+      toolbar={[
+        [{ header: [1, 2, 3, false] }],
+        ['bold', 'italic', 'underline', 'strike'],
+        [{ color: [] }, { background: [] }],
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['blockquote', 'code-block'],
+        ['link', 'image'],
+        [{ align: [] }],
+        ['clean'],
+      ]}
+    />
+  );
+};
+```
+
 ## 空位的格式黏性
 
 `blank` 是内联格式，光标停在空位末尾时继续打字，新文字会被吸进空位里。组件默认处理了这个坑：**光标正好贴在空位末尾时，按 `→` 或 `↓` 会释放 `blank` 格式**，流程就是「写答案 → 按 → → 继续写题干」。
