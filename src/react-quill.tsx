@@ -5,7 +5,6 @@ import { useEffect, useRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { DEFAULT_MAX_LENGTH } from './constants';
 import { loadQuill } from './loader';
-import type { ToolbarLabelsConfig } from './plugins';
 import { toHexColor } from './utils';
 
 export interface ReactQuillProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
@@ -47,12 +46,6 @@ export interface ReactQuillProps extends Omit<HTMLAttributes<HTMLDivElement>, 'o
    */
   autoReleaseBlank?: boolean;
   /**
-   * 工具栏按钮的文字标签。`true` 用内置中文文案；对象与内置表合并、覆盖指定格式；
-   * `false` 回到纯图标外观。标签文案同时写入 `title` 与 `aria-label`。
-   * @default true
-   */
-  toolbarLabels?: ToolbarLabelsConfig;
-  /**
    * 编辑器下方的附加内容（如输出预览区）。
    */
   children?: ReactNode;
@@ -75,7 +68,6 @@ export const ReactQuill = ({
   maxLength = DEFAULT_MAX_LENGTH,
   placeholder,
   autoReleaseBlank = true,
-  toolbarLabels = true,
   children,
   ...rest
 }: ReactQuillProps) => {
@@ -84,11 +76,7 @@ export const ReactQuill = ({
   const lastHtmlRef = useRef('');
   const mountedRef = useRef(false);
   const onChangeRef = useRef(onChange);
-  const detachLabelsRef = useRef<(() => void) | null>(null);
-  const applyLabelsRef = useRef<((config: ToolbarLabelsConfig) => void) | null>(null);
-  const toolbarLabelsRef = useRef(toolbarLabels);
   onChangeRef.current = onChange;
-  toolbarLabelsRef.current = toolbarLabels;
 
   useEffect(() => {
     const editorEl = editorRef.current;
@@ -113,18 +101,6 @@ export const ReactQuill = ({
       instance = quill;
       quillRef.current = quill;
 
-      // 工具栏文字标签：拿到 toolbar 容器后注入函数存 ref，供 prop 变化时复用
-      const toolbarModule = quill.getModule('toolbar') as { container: HTMLElement } | undefined;
-      if (toolbarModule?.container) {
-        const toolbarEl = toolbarModule.container;
-        const applyLabels = (config: ToolbarLabelsConfig) => {
-          detachLabelsRef.current?.();
-          detachLabelsRef.current = plugins.formatToolbarLabels({ toolbar: toolbarEl, config });
-        };
-        applyLabelsRef.current = applyLabels;
-        applyLabels(toolbarLabelsRef.current);
-      }
-
       // 空位的格式有黏性：光标贴末尾时按 →/↓ 解除，避免后续文字被吸进空位
       if (autoReleaseBlank) detachRelease = plugins.attachBlankFormatRelease(quill);
 
@@ -144,9 +120,6 @@ export const ReactQuill = ({
     return () => {
       disposed = true;
       detachRelease?.();
-      detachLabelsRef.current?.();
-      detachLabelsRef.current = null;
-      applyLabelsRef.current = null;
       instance?.off('text-change');
       quillRef.current = null;
     };
@@ -164,11 +137,6 @@ export const ReactQuill = ({
     quillRef.current?.clipboard.dangerouslyPasteHTML(value);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
-
-  // toolbarLabels 变化时重新注入；Quill 未就绪时 apply 尚未挂载，由挂载链兜底
-  useEffect(() => {
-    applyLabelsRef.current?.(toolbarLabels);
-  }, [toolbarLabels]);
 
   return (
     <div {...rest} data-component={CLASS_NAME} className={cx(CLASS_NAME, className)}>
