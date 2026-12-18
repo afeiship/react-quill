@@ -35,3 +35,22 @@
   border-radius: 3px;
   padding: 0 3px;
 }
+
+/* 工具栏文字标签：仅放宽被标注控件的定宽，Quill snow 其余样式不动 */
+.ql-toolbar.ql-snow .ql-picker.ql-labeled,
+.ql-toolbar.ql-snow button.ql-labeled {
+  width: auto;
+  min-width: 28px;
+}
+
+.ql-toolbar.ql-snow .ql-picker-label.ql-labeled {
+  width: auto;
+  min-width: 28px;
+}
+
+.ql-toolbar .ql-label-text {
+  margin-left: 5px;
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}

@@ -57,6 +57,23 @@ export default () => {
 };
 ```
 
+## 工具栏文字标签
+
+默认给工具栏按钮追加中文文字标签，并同步写入 `title` 与 `aria-label`；传对象可与内置表合并、覆盖指定格式，`false` 回到纯图标外观。
+
+```jsx preview
+import { ReactQuill } from '@jswork/react-quill';
+
+export default () => {
+  return (
+    <ReactQuill
+      defaultValue="<p>Initial content, edit me.</p>"
+      toolbarLabels={{ color: '字体颜色', background: '文字底色' }}
+    />
+  );
+};
+```
+
 ## 标题层级
 
 `header` 用数组配置下拉里可选的层级，`false` 表示切回普通正文。这里开放 H1 / H2 / H3 三档。
