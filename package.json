@@ -70,5 +70,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "tippy.js": "^6.3.7"
   }
 }

@@ -5,3 +5,4 @@ import './blank-blot';
 import './counter';
 
 export { attachBlankFormatRelease } from './blank-blot';
+export { attachToolbarTooltips } from './toolbar-tooltips';

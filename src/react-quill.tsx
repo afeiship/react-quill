@@ -3,6 +3,7 @@ import type Quill from 'quill';
 import type { ToolbarConfig } from 'quill/modules/toolbar.js';
 import { useEffect, useRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
+import { attachToolbarTooltips } from './plugins/toolbar-tooltips';
 import { DEFAULT_MAX_LENGTH } from './constants';
 import { loadQuill } from './loader';
 import { toHexColor } from './utils';
@@ -85,6 +86,7 @@ export const ReactQuill = ({
     let disposed = false;
     let instance: Quill | null = null;
     let detachRelease: (() => void) | null = null;
+    let detachTooltips: (() => void) | null = null;
 
     // Quill 触碰 document，只能在浏览器里异步加载；插件注册在加载链里完成
     void loadQuill().then(({ Quill: QuillCtor, plugins }) => {
@@ -104,6 +106,9 @@ export const ReactQuill = ({
       // 空位的格式有黏性：光标贴末尾时按 →/↓ 解除，避免后续文字被吸进空位
       if (autoReleaseBlank) detachRelease = plugins.attachBlankFormatRelease(quill);
 
+      const toolbarEl = editorEl.parentElement?.querySelector<HTMLElement>('.ql-toolbar');
+      if (toolbarEl) detachTooltips = attachToolbarTooltips(toolbarEl);
+
       // value 优先于 defaultValue 作为初始内容
       const initial = value !== undefined ? value : defaultValue;
       if (initial) quill.clipboard.dangerouslyPasteHTML(initial);
@@ -120,6 +125,7 @@ export const ReactQuill = ({
     return () => {
       disposed = true;
       detachRelease?.();
+      detachTooltips?.();
       instance?.off('text-change');
       quillRef.current = null;
     };

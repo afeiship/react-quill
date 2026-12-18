@@ -57,6 +57,18 @@ export default () => {
 };
 ```
 
+## 工具栏提示
+
+工具栏图标在鼠标悬停或键盘聚焦时显示提示文案（基于 Tippy.js），不占用工具栏宽度。
+
+```jsx preview
+import { ReactQuill } from '@jswork/react-quill';
+
+export default () => {
+  return <ReactQuill defaultValue="<p>悬停工具栏图标查看提示。</p>" />;
+};
+```
+
 ## 标题层级
 
 `header` 用数组配置下拉里可选的层级，`false` 表示切回普通正文。这里开放 H1 / H2 / H3 三档。
