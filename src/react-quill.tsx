@@ -147,7 +147,7 @@ export const ReactQuill = ({
 };
 
 // 构建期由 rslib 的 source.define 注入；用 typeof 守护，单测里未注入也不会抛错
-const VERSION = typeof __VERSION__ === 'string' ? __VERSION__ : undefined;
+const VERSION = typeof __PKG_VERSION__ === 'string' ? __PKG_VERSION__ : undefined;
 
 ReactQuill.displayName = CLASS_NAME;
 (ReactQuill as { version?: string }).version = VERSION;

@@ -43,12 +43,13 @@ function App() {
 
 | 命令 | 说明 |
 | --- | --- |
-| `pnpm dev` | 监听模式构建库 |
+| `pnpm dev` | Rspress 文档站开发服务器（改 `src` 即时热更新，端口 4321） |
 | `pnpm build` | 构建库（ESM + d.ts + `dist/style.css`） |
+| `pnpm build:watch` | 监听模式构建库 |
 | `pnpm test` / `pnpm test:watch` | Rstest + Testing Library |
 | `pnpm typecheck` | `tsc --noEmit` |
-| `pnpm doc` | Rspress 文档站（改 `src` 即时热更新） |
-| `pnpm doc:build` | 构建静态文档站到 `doc_build/` |
+| `pnpm docs:build` | 构建静态文档站到 `doc_build/` |
+| `pnpm docs:preview` | 本地预览 `doc_build/` |
 | `pnpm release` | release-it 发版（打 tag + GitHub Release） |
 
 ## 结构

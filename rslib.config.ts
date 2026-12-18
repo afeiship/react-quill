@@ -15,10 +15,10 @@ export default defineConfig({
   // bundle: false 表示只做语法降级与转译，保留模块结构，产物更贴近源码、便于 tree-shaking
   bundle: false,
   dts: true,
-  // 组件里 ReactQuill.version 取构建期注入的版本号，避免运行时读 package.json
+  // 版本号在构建期注入，源码里 import ../package.json 会越过 rootDir
   source: {
     define: {
-      __VERSION__: JSON.stringify(pkg.version),
+      __PKG_VERSION__: JSON.stringify(pkg.version),
     },
   },
   banner: { js: BANNER, css: BANNER, dts: BANNER },

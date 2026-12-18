@@ -32,13 +32,13 @@
   "packageManager": "pnpm@10.22.0",
   "scripts": {
     "build": "rslib",
-    "dev": "rslib --watch",
+    "build:watch": "rslib --watch",
+    "dev": "rspress dev",
     "test": "rstest",
     "test:watch": "rstest --watch",
     "typecheck": "tsc --noEmit",
-    "doc": "rspress dev",
-    "doc:build": "rspress build && node scripts/stamp.mjs",
-    "doc:preview": "rspress preview",
+    "docs:build": "rspress build && node scripts/stamp.mjs",
+    "docs:preview": "rspress preview",
     "release": "release-it"
   },
   "peerDependencies": {
@@ -51,6 +51,7 @@
     "@jswork/build-stamp": "^1.0.1",
     "@jswork/react-pwa-promotion": "^1.1.1",
     "@rsbuild/plugin-react": "^2.1.1",
+    "@rsbuild/plugin-tailwindcss": "^2.0.5",
     "@rslib/core": "^1.1.1",
     "@rspress/core": "^2.1.6",
     "@rspress/plugin-api-docgen": "^2.1.6",

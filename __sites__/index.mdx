@@ -28,12 +28,12 @@ import '@jswork/react-quill/style.css';
 ## 命令
 
 ```bash
-pnpm dev        # 监听 src 变更，产出 dist
-pnpm build      # 构建库（ESM + d.ts + style.css）
-pnpm test       # rstest + Testing Library
-pnpm typecheck  # tsc --noEmit
-pnpm doc        # 起文档站，改组件即时热更新
-pnpm doc:build  # 构建静态文档站到 doc_build/
+pnpm dev          # Rspress 文档站，改 src 即时热更新（端口 4321）
+pnpm build        # 构建库（ESM + d.ts + style.css）
+pnpm build:watch  # 监听 src 变更，产出 dist
+pnpm test         # rstest + Testing Library
+pnpm typecheck    # tsc --noEmit
+pnpm docs:build   # 构建静态文档站到 doc_build/
 ```
 
 ## 目录
