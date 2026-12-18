@@ -35,3 +35,37 @@
   border-radius: 3px;
   padding: 0 3px;
 }
+
+/* 工具栏图标文字标签：放开 snow 主题的 28px 固定宽，让图标+文字自适应 */
+.ql-toolbar.ql-snow button.ql-labeled {
+  width: auto;
+}
+
+.ql-toolbar.ql-snow .ql-picker .ql-picker-label.ql-labeled {
+  width: auto;
+  padding-right: 6px;
+}
+
+.ql-toolbar .ql-label-text {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 12px;
+  line-height: 24px;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: inherit;
+}
+
+/* 窄屏折叠：隐藏文字、宽度回到纯图标态 */
+.react-quill--labels-collapsed .ql-toolbar .ql-label-text {
+  display: none;
+}
+
+.react-quill--labels-collapsed .ql-toolbar.ql-snow button.ql-labeled {
+  width: 28px;
+}
+
+.react-quill--labels-collapsed .ql-toolbar.ql-snow .ql-picker .ql-picker-label.ql-labeled {
+  width: 100%;
+  padding-right: 2px;
+}
