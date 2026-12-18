@@ -5,9 +5,3 @@ import './blank-blot';
 import './counter';
 
 export { attachBlankFormatRelease } from './blank-blot';
-export {
-  DEFAULT_TOOLBAR_LABELS,
-  formatToolbarLabels,
-  type ToolbarLabelsConfig,
-  type ToolbarLabelsOptions,
-} from './toolbar-labels';

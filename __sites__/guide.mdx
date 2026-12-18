@@ -139,52 +139,6 @@ export default () => {
 };
 ```
 
-## 图标文字标签
-
-默认工具栏是纯图标，使用者未必认得每个图标的含义。传 `toolbarLabels` 可以在图标后显示文字。
-
-最简单的写法是传 `true`，给所有内置格式显示中文文案：
-
-```jsx preview
-import { ReactQuill } from '@jswork/react-quill';
-
-export default () => {
-  return <ReactQuill toolbarLabels defaultValue="<p>试试工具栏：每个图标后面都带文字。</p>" />;
-};
-```
-
-想精确控制"显示哪些、显示什么"，直接传一个对象——键是 Quill 格式名，值是文案。只有列出的格式才会加标签，文案也由你决定：
-
-```jsx preview
-import { ReactQuill } from '@jswork/react-quill';
-
-export default () => {
-  return (
-    <ReactQuill
-      toolbarLabels={{ bold: '加粗', italic: '斜体', color: '字色', align: '对齐' }}
-      defaultValue="<p>这里只给加粗、斜体、字色、对齐四个图标加了文字。</p>"
-    />
-  );
-};
-```
-
-`bold` / `italic` 这类是按钮，`color` / `background` / `align` 是下拉 picker，对象写法对两者都生效。
-
-窄屏下文字会挤压工具栏，用高级写法 `{ labels, collapseBelow }` 可在视口小于阈值时自动折叠回纯图标；传了 `labels` 会在内置文案基础上合并覆盖：
-
-```jsx preview
-import { ReactQuill } from '@jswork/react-quill';
-
-export default () => {
-  return (
-    <ReactQuill
-      toolbarLabels={{ labels: { bold: '粗体', color: '字色' }, collapseBelow: 640 }}
-      defaultValue="<p>窗口宽度小于 640px 时，文字标签会自动收起。</p>"
-    />
-  );
-};
-```
-
 ## 空位的格式黏性
 
 `blank` 是内联格式，光标停在空位末尾时继续打字，新文字会被吸进空位里。组件默认处理了这个坑：**光标正好贴在空位末尾时，按 `→` 或 `↓` 会释放 `blank` 格式**，流程就是「写答案 → 按 → → 继续写题干」。
@@ -263,6 +217,4 @@ import '@jswork/react-quill/style.css';
 | --- | --- |
 | `.react-quill` | 根节点（同时带 `data-component="react-quill"`） |
 | `.ql-toolbar .ql-counter` | 工具栏字数统计 |
-| `.ql-toolbar .ql-label-text` | 图标后的文字标签（由 `toolbarLabels` 注入） |
-| `.react-quill--labels-collapsed` | 窄屏折叠态，隐藏文字标签 |
 | `.ql-editor [data-tag='blank']` | `blank` 格式高亮 |
